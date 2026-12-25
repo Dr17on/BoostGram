@@ -1,4 +1,12 @@
 {
-  "ads": [],
-  "actualizado": "2026-12-25T23:36:32.768Z"
+  "ads": [
+    {
+      "id": 1,
+      "titulo": "Aplicación Mod",
+      "texto": "No te pierdas el mejor canal de todos",
+      "foto": "https://i.ibb.co/TMqWgSjh/IMG-20261225-193628-296.webp",
+      "url": "https://t.me/aplicaciones_mod"
+    }
+  ],
+  "actualizado": "2026-12-25T23:38:08.147Z"
 }
