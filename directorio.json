@@ -1,1 +1,35 @@
-{"canales":[{"id":-1005843882346,"titulo":"🐦‍🔥∆𝙽𝙸𝙼𝙴 +💯 4.0","descripcion":"Fuste BOOSTGRAM⭕️🚀😔\n#_%€%€%€££","link":"https://t.me/Ani_4Full","subs":54,"categoria":"publico","foto":true,"destacado":false},{"id":-1004303836848,"titulo":"<●□🍀ℙ𝕠𝕣𝕥𝕤 𝒶𝓃𝒹 𝐀𝐩𝐩🍀□●>","descripcion":"Fuste BOOSTGRAM⭕️🚀😔\n#_%€%€%€££","link":"https://t.me/Ports_andApps","subs":32,"categoria":"publico","foto":true,"destacado":false}]}
+{
+  "canales": [
+    {
+      "id": -1005843882346,
+      "titulo": "🐦‍🔥∆𝙽𝙸𝙼𝙴 +💯 4.0",
+      "descripcion": "Fuste BOOSTGRAM⭕️🚀😔\n#_%€%€%€££",
+      "link": "https://t.me/Ani_4Full",
+      "subs": 58,
+      "categoria": "publico",
+      "tema": "otros",
+      "creado": 1798238130672,
+      "veces_publicado": 0,
+      "foto_url": "fotos/-1005843882346.jpg",
+      "destacado": false,
+      "reacciones": {},
+      "comentarios": []
+    },
+    {
+      "id": -1004303836848,
+      "titulo": "<●□🍀ℙ𝕠𝕣𝕥𝕤 𝒶𝓃𝒹 𝐀𝐩𝐩🍀□●>",
+      "descripcion": "Fuste BOOSTGRAM⭕️🚀😔\n#_%€%€%€££",
+      "link": "https://t.me/Ports_andApps",
+      "subs": 32,
+      "categoria": "publico",
+      "tema": "otros",
+      "creado": 1798238130672,
+      "veces_publicado": 0,
+      "foto_url": "fotos/-1004303836848.jpg",
+      "destacado": false,
+      "reacciones": {},
+      "comentarios": []
+    }
+  ],
+  "actualizado": "2026-12-25T22:35:35.129Z"
+}
