@@ -1,6 +1,13 @@
 {
   "ads": [
     {
+      "id": 2,
+      "titulo": "Fenix buttons",
+      "texto": "botonera pro",
+      "foto": "https://i.ibb.co/bRQ9ZkXm/IMG-20261225-194140-021.webp",
+      "url": "https://t.me/+5IgnU-P99RIzYzFh"
+    },
+    {
       "id": 1,
       "titulo": "Aplicación Mod",
       "texto": "No te pierdas el mejor canal de todos",
@@ -8,5 +15,5 @@
       "url": "https://t.me/aplicaciones_mod"
     }
   ],
-  "actualizado": "2026-12-25T23:38:37.399Z"
+  "actualizado": "2026-12-25T23:43:02.895Z"
 }
