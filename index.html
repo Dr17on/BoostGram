@@ -2,66 +2,385 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AdFlow · Directorio de Canales</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>🍏BoostGram · Directorio</title>
+<script src="https://telegram.org/js/telegram-web-app.js?v=1798238135129"></script>
 <style>
-:root { --bg:#0b0b0b; --card:#161616; --text:#fff; --muted:#aaa; --accent:#00C853; }
-* { box-sizing:border-box; }
-body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding-bottom:40px; }
-header { padding:16px; text-align:center; font-weight:700; font-size:18px; color:var(--accent); }
-.ad { margin:12px; padding:12px; border-radius:14px; background:var(--card); display:flex; gap:12px; align-items:center; }
-.ad img { width:64px; height:64px; object-fit:cover; border-radius:12px; }
-.ad a { color:var(--accent); text-decoration:none; font-weight:600; }
-.grid { display:grid; grid-template-columns:1fr; gap:12px; padding:12px; }
-@media(min-width:600px){ .grid { grid-template-columns:1fr 1fr; } }
-.card { background:var(--card); border-radius:16px; padding:12px; display:flex; gap:12px; align-items:center; border:1px solid #222; }
-.card img.avatar { width:56px; height:56px; border-radius:50%; object-fit:cover; background:#333; }
-.card .info { flex:1; min-width:0; }
-.card .title { font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.card .desc { color:var(--muted); font-size:12px; margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.card .meta { color:var(--muted); font-size:12px; margin-top:4px; }
-.card a.open { background:var(--accent); color:#000; font-weight:700; padding:8px 12px; border-radius:10px; text-decoration:none; font-size:13px; }
-.star { color:#FFD700; }
+:root{--bg:#0b0b0b;--card:#151515;--card2:#1c1c1c;--text:#fff;--muted:#9a9a9a;--accent:#00C853;--accent2:#00a344;--border:#242424}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top,#0f2a18 0,#0b0b0b 45%);color:var(--text);padding-bottom:50px}
+.wrap{max-width:960px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;padding:16px}
+.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);background:#111}
+.top h1{margin:0;font-size:19px;display:flex;align-items:center;gap:6px}
+.top .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.stats{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:12px;color:#ddd}
+.tabs{display:flex;gap:8px;padding:0 16px 12px}
+.tab{flex:1;text-align:center;padding:10px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:#ccc;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#000;border-color:transparent}
+.searchrow{display:flex;gap:8px;padding:0 16px 12px}
+.searchrow input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;color:#fff;outline:none}
+.addbtn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#000;font-weight:800;text-decoration:none;padding:10px 14px;border-radius:12px;font-size:13px;display:flex;align-items:center;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px}
+.chip{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:#ccc;font-size:12px;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--accent);color:#000;font-weight:700}
+.carousel{position:relative;margin:0 16px 16px;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#000;min-height:160px}
+.slide{display:none;position:relative;min-height:160px}
+.slide.active{display:block}
+.slide img{width:100%;height:180px;object-fit:cover;opacity:.75}
+.slide .overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.15));padding:16px;display:flex;flex-direction:column;justify-content:center}
+.slide h2{margin:0 0 4px;font-size:18px}
+.slide p{margin:0 0 12px;color:#ddd;font-size:12px;max-width:70%}
+.slide a{background:#fff;color:#000;font-weight:800;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:12px;align-self:flex-start}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dot.active{background:var(--accent);width:18px;border-radius:999px}
+.section{padding:0 16px 10px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px}
+.podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;padding:0 12px 16px;align-items:end}
+.pod{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px;text-align:center;position:relative;cursor:pointer}
+.pod.first{border-color:var(--accent);padding-top:18px;transform:translateY(-8px)}
+.pod .rank{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--accent);color:#000;font-weight:900;font-size:11px;padding:3px 8px;border-radius:999px}
+.pod .ava{width:48px;height:48px;border-radius:50%;margin:8px auto;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:var(--accent);overflow:hidden}
+.pod .ava img{width:100%;height:100%;object-fit:cover}
+.pod .name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .subs{font-size:11px;color:var(--accent);margin:4px 0 8px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px;padding:0 16px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.card img{width:50px;height:50px;border-radius:50%;object-fit:cover;background:#222}
+.card .info{flex:1;min-width:0}
+.card .title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .desc{color:var(--muted);font-size:12px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{color:var(--accent);font-size:11px;margin-top:4px}
+.card a.open{background:var(--accent);color:#000;font-weight:800;padding:8px 10px;border-radius:10px;text-decoration:none;font-size:12px}
+.star{color:#FFD700}
+.empty{color:var(--muted);text-align:center;padding:30px 16px}
+
+/* Ficha modal */
+.ficha-back{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:50;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto}
+.ficha-back.open{display:flex}
+.ficha{background:#111;border:1px solid var(--border);border-radius:20px;max-width:600px;width:100%;overflow:hidden;position:relative}
+.banner{width:100%;height:150px;background:#222 center/cover no-repeat;position:relative}
+.banner::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.85))}
+.hex{width:90px;height:90px;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%);object-fit:cover;background:#333;position:absolute;bottom:-35px;left:16px;border:2px solid var(--accent);z-index:2}
+.ficha-body{padding:44px 16px 16px}
+.ficha-title{font-size:20px;font-weight:800;display:flex;align-items:center;gap:6px}
+.ficha-desc{color:#ccc;font-size:13px;margin-top:6px;line-height:1.4}
+.ficha-stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.ficha-stats span{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:6px 10px;font-size:12px}
+.ficha-actions{display:flex;gap:8px;margin-top:10px}
+.btn-green{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#000;font-weight:800;padding:10px 16px;border-radius:12px;text-decoration:none;font-size:13px;border:0;cursor:pointer}
+.btn-ghost{background:var(--card);color:#fff;border:1px solid var(--border);padding:10px 16px;border-radius:12px;font-size:13px;cursor:pointer}
+.reacts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.react{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;color:#fff}
+.comments{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}
+.cmt{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+.cmt b{color:var(--accent)}
+.cmt-form{display:flex;gap:8px;margin-top:8px}
+.cmt-form input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;color:#fff;outline:none}
+.close-x{position:absolute;top:10px;right:12px;background:rgba(0,0,0,.6);border:1px solid var(--border);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;z-index:5}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#000;font-weight:700;padding:10px 16px;border-radius:999px;font-size:13px;display:none;z-index:99}
 </style>
 </head>
 <body>
-<header>🌐 BoostGram · Directorio</header>
-<div id="ads"></div>
-<div class="grid" id="grid"></div>
-<script>
-const TG = window.Telegram?.WebApp;
-if (TG) { TG.ready(); TG.expand(); }
-async function load(){
-  const [dir, ads] = await Promise.all([
-    fetch('directorio.json').then(r=>r.json()).catch(()=>({canales:[]})),
-    fetch('ads.json').then(r=>r.json()).catch(()=>({ads:[]}))
-  ]);
-  const adsEl = document.getElementById('ads');
-  adsEl.innerHTML = (ads.ads||[]).map(a => `
-    <div class="ad">
-      ${a.foto ? `<img src="${a.foto}" alt="">` : ''}
-      <div>
-        <div><b>${escapeHtml(a.titulo||'Anuncio')}</b></div>
-        <div style="color:#aaa;font-size:12px">${escapeHtml(a.texto||'')}</div>
-        ${a.url ? `<a href="${a.url}" target="_blank">Abrir →</a>` : ''}
-      </div>
-    </div>`).join('');
+<div class="wrap">
+  <div class="top">
+    <img class="avatar" src="https://t.me/i/userpic/320/Boost_GrmBot.jpg" alt="">
+    <div>
+      <h1>🍏BoostGram</h1>
+      <div class="sub">@Boost_GrmBot · 2 en el directorio</div>
+    </div>
+  </div>
+  <div class="stats">
+    <span class="pill">📢 2 canales</span>
+    <span class="pill">👥 90 suscriptores</span>
+  </div>
+  <div class="tabs">
+    <div class="tab active" id="tabDir">📁 Directorio</div>
+    <div class="tab" id="tabBots">👤 Bots</div>
+  </div>
+  <div class="searchrow">
+    <input id="q" placeholder="🔍 Buscar canales...">
+    <a class="addbtn" href="https://t.me/Boost_GrmBot?startchannel=fase">➕ Añadir canal</a>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="adsWrap"></div>
+  <div id="topWrap"></div>
+  <div id="grid" class="grid"></div>
+  <div id="bots" style="display:none;padding:0 16px"></div>
+</div>
 
-  const grid = document.getElementById('grid');
-  grid.innerHTML = (dir.canales||[]).map(c => `
-    <div class="card">
-      <img class="avatar" src="${c.foto ? 'fotos/'+c.id+'.jpg' : 'https://t.me/i/userpic/320/default.jpg'}" alt="">
-      <div class="info">
-        <div class="title">${c.destacado ? '<span class="star">⭐</span> ' : ''}${escapeHtml(c.titulo||'Canal')}</div>
-        <div class="desc">${escapeHtml(c.descripcion||'Sin descripción')}</div>
-        <div class="meta">👥 ${c.subs ?? 0} suscriptores</div>
+<div class="ficha-back" id="fichaBack">
+  <div class="ficha">
+    <button class="close-x" onclick="closeFicha()">✕</button>
+    <div class="banner" id="fBanner"></div>
+    <img class="hex" id="fHex" src="" alt="">
+    <div class="ficha-body">
+      <div class="ficha-title" id="fTitle"></div>
+      <div class="ficha-desc" id="fDesc"></div>
+      <div class="ficha-stats" id="fStats"></div>
+      <div class="ficha-actions">
+        <a class="btn-green" id="fLink" target="_blank">Unirse →</a>
       </div>
-      <a class="open" href="${c.link}" target="_blank">Unirse</a>
-    </div>`).join('');
+      <div class="reacts" id="fReacts"></div>
+      <div class="comments">
+        <div style="font-weight:700;margin-bottom:8px">💬 Comentarios</div>
+        <div id="fComments"></div>
+        <div class="cmt-form">
+          <input id="fCommentInput" placeholder="Escribe un comentario...">
+          <button class="btn-green" onclick="sendComment()">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var DATA = {"bot":{"name":"🍏BoostGram","username":"Boost_GrmBot","avatar":"https://t.me/i/userpic/320/Boost_GrmBot.jpg"},"totalCanales":2,"totalSubs":90,"canales":[{"id":-1005843882346,"titulo":"🐦‍🔥∆𝙽𝙸𝙼𝙴 +💯 4.0","descripcion":"Fuste BOOSTGRAM⭕️🚀😔\n#_%€%€%€££","link":"https://t.me/Ani_4Full","subs":58,"categoria":"publico","tema":"otros","creado":1798238130672,"veces_publicado":0,"foto_url":"fotos/-1005843882346.jpg","destacado":false,"reacciones":{},"comentarios":[]},{"id":-1004303836848,"titulo":"\u003c●□🍀ℙ𝕠𝕣𝕥𝕤 𝒶𝓃𝒹 𝐀𝐩𝐩🍀□●>","descripcion":"Fuste BOOSTGRAM⭕️🚀😔\n#_%€%€%€££","link":"https://t.me/Ports_andApps","subs":32,"categoria":"publico","tema":"otros","creado":1798238130672,"veces_publicado":0,"foto_url":"fotos/-1004303836848.jpg","destacado":false,"reacciones":{},"comentarios":[]}],"ads":[],"clones":[{"username":"IsifififoBot","titulo":"Sidofo"}]};
+var TG = window.Telegram && window.Telegram.WebApp;
+if (TG) { try { TG.ready(); TG.expand(); TG.setHeaderColor('#0b0b0b'); } catch(e){} }
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+function fmt(n){return n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' M':n>=1000?(n/1000).toFixed(1).replace('.',',')+' mil':String(n);}
+var filtroCat = 'todos';
+var filtroQ = '';
+var currentCanal = null;
+
+function renderAds(){
+  var wrap = document.getElementById('adsWrap');
+  var ads = DATA.ads || [];
+  if(!ads.length){wrap.innerHTML='';return;}
+  var html = '<div class="carousel" id="carousel">';
+  for(var i=0;i<ads.length;i++){
+    var a = ads[i];
+    var img = a.foto ? '<img src="'+esc(a.foto)+'" alt="">' : '';
+    var url = a.url ? esc(a.url) : '#';
+    html += '<div class="slide'+(i===0?' active':'')+'" data-url="'+url+'">'+img+
+      '<div class="overlay"><h2>'+esc(a.titulo||'Anuncio')+'</h2><p>'+esc(a.texto||'')+'</p>'+
+      (a.url?'<a href="'+url+'" target="_blank">Abrir →</a>':'')+'</div></div>';
+  }
+  html += '<div class="dots">';
+  for(var j=0;j<ads.length;j++) html += '<span class="dot'+(j===0?' active':'')+'" data-i="'+j+'"></span>';
+  html += '</div></div>';
+  wrap.innerHTML = html;
+  var cur = 0;
+  var slides = wrap.querySelectorAll('.slide');
+  var dots = wrap.querySelectorAll('.dot');
+  function go(k){
+    cur = (k + slides.length) % slides.length;
+    for(var x=0;x<slides.length;x++) slides[x].classList.toggle('active', x===cur);
+    for(var y=0;y<dots.length;y++) dots[y].classList.toggle('active', y===cur);
+  }
+  for(var d=0;d<dots.length;d++){ (function(idx){ dots[idx].addEventListener('click', function(){ go(idx); }); })(d); }
+  if(slides.length>1) setInterval(function(){ go(cur+1); }, 4000);
 }
-function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-load();
+
+function canalesFiltrados(){
+  return (DATA.canales||[]).filter(function(c){
+    if(filtroCat!=='todos' && c.tema!==filtroCat) return false;
+    if(filtroQ){
+      var txt = ((c.titulo||'')+' '+(c.descripcion||'')+' '+(c.tema||'')).toLowerCase();
+      if(txt.indexOf(filtroQ)===-1) return false;
+    }
+    return true;
+  });
+}
+
+function renderTop(list){
+  var wrap = document.getElementById('topWrap');
+  var top = list.slice().sort(function(a,b){return (b.subs||0)-(a.subs||0);}).slice(0,3);
+  if(top.length<1){wrap.innerHTML='';return;}
+  var order = top.length===3 ? [top[1],top[0],top[2]] : top;
+  var html = '<div class="section">🏆 Los más suscriptores</div><div class="podium">';
+  for(var i=0;i<order.length;i++){
+    var c = order[i];
+    var rank = top.indexOf(c)+1;
+    var letter = (c.titulo||'C').trim()[0].toUpperCase();
+    var ava = c.foto_url ? '<img src="'+esc(c.foto_url)+'" alt="">' : letter;
+    html += '<div class="pod'+(rank===1?' first':'')+'" onclick="openFicha('+c.id+')"><div class="rank">'+rank+'</div>'+
+      '<div class="ava">'+ava+'</div><div class="name">'+esc(c.titulo)+'</div>'+
+      '<div class="subs">'+fmt(c.subs||0)+' miembros</div></div>';
+  }
+  html += '</div>';
+  wrap.innerHTML = html;
+}
+
+function renderGrid(){
+  var list = canalesFiltrados();
+  renderTop(list);
+  var grid = document.getElementById('grid');
+  if(!list.length){grid.innerHTML='<div class="empty">No hay canales que coincidan.</div>';return;}
+  var html = '';
+  for(var i=0;i<list.length;i++){
+    var c = list[i];
+    var letter = (c.titulo||'C').trim()[0].toUpperCase();
+    var ava = c.foto_url ? '<img src="'+esc(c.foto_url)+'" alt="">' : letter;
+    var catTxt = c.categoria==='adultos' ? '🔞 +18' : '🌐 Público';
+    html += '<div class="card" onclick="openFicha('+c.id+')">'+
+      '<div style="width:50px;height:50px;border-radius:50%;overflow:hidden;background:#222;display:flex;align-items:center;justify-content:center;font-weight:800;color:#00C853">'+ava+'</div>'+
+      '<div class="info"><div class="title">'+(c.destacado?'<span class="star">⭐</span> ':'')+esc(c.titulo)+'</div>'+
+      '<div class="desc">'+esc(c.descripcion||'Sin descripción')+'</div>'+
+      '<div class="meta">👥 '+fmt(c.subs||0)+' · '+catTxt+' · 🏷️ '+esc(c.tema||'otros')+'</div></div>'+
+      '<a class="open" href="'+esc(c.link)+'" target="_blank" onclick="event.stopPropagation()">Unirme</a></div>';
+  }
+  grid.innerHTML = html;
+}
+
+function renderChips(){
+  var temas = {};
+  var list = DATA.canales||[];
+  for(var i=0;i<list.length;i++){
+    var t = list[i].tema || 'otros';
+    temas[t] = (temas[t]||0)+1;
+  }
+  var keys = Object.keys(temas).sort();
+  var html = '<div class="chip'+(filtroCat==='todos'?' active':'')+'" data-v="todos">Todos</div>';
+  for(var k=0;k<keys.length;k++){
+    var key = keys[k];
+    html += '<div class="chip'+(filtroCat===key?' active':'')+'" data-v="'+esc(key)+'">'+esc(key)+' ('+temas[key]+')</div>';
+  }
+  var el = document.getElementById('chips');
+  el.innerHTML = html;
+  var chips = el.querySelectorAll('.chip');
+  for(var c=0;c<chips.length;c++){
+    chips[c].onclick = function(){
+      filtroCat = this.dataset.v;
+      renderChips();
+      renderGrid();
+    };
+  }
+}
+
+function renderBots(){
+  var b = document.getElementById('bots');
+  var clones = DATA.clones || [];
+  if(!clones.length){b.innerHTML='<div class="empty">No hay bots registrados.</div>';return;}
+  var html = '';
+  for(var i=0;i<clones.length;i++){
+    var c = clones[i];
+    html += '<div class="card" style="margin-bottom:10px"><div class="info"><div class="title">@'+esc(c.username||'')+'</div><div class="desc">'+esc(c.titulo||'Clon')+'</div></div><a class="open" href="https://t.me/'+esc(c.username||'')+'" target="_blank">Abrir</a></div>';
+  }
+  b.innerHTML = html;
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(function(){ t.style.display = 'none'; }, 2500);
+}
+
+function findCanal(id){
+  var list = DATA.canales||[];
+  for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i];
+  return null;
+}
+
+function openFicha(id){
+  var c = findCanal(id);
+  if(!c) return;
+  currentCanal = c;
+  document.getElementById('fBanner').style.backgroundImage = c.foto_url ? 'url("'+c.foto_url+'")' : 'linear-gradient(90deg,#003b1a,#000)';
+  document.getElementById('fHex').src = c.foto_url || 'https://t.me/i/userpic/320/default.jpg';
+  document.getElementById('fTitle').innerHTML = (c.destacado?'⭐ ':'') + esc(c.titulo);
+  document.getElementById('fDesc').textContent = c.descripcion || 'Sin descripción';
+  var ingreso = c.creado ? new Date(c.creado).toLocaleDateString('es-ES') : '—';
+  document.getElementById('fStats').innerHTML =
+    '<span>👥 '+fmt(c.subs||0)+' subs</span>'+
+    '<span>📨 '+ (c.veces_publicado||0) +' publicaciones</span>'+
+    '<span>📅 Desde '+ingreso+'</span>'+
+    '<span>🏷️ '+esc(c.tema||'otros')+'</span>';
+  document.getElementById('fLink').href = c.link;
+  renderReacts(c);
+  renderComments(c);
+  document.getElementById('fichaBack').classList.add('open');
+}
+
+function closeFicha(){
+  document.getElementById('fichaBack').classList.remove('open');
+  currentCanal = null;
+}
+
+function renderReacts(c){
+  var emojis = ['👍','❤️','🔥','🚀','💎'];
+  var counts = c.reacciones || {};
+  var html = '';
+  for(var i=0;i<emojis.length;i++){
+    var e = emojis[i];
+    html += '<button class="react" onclick="sendReact(\''+e+'\')">'+e+' '+(counts[e]||0)+'</button>';
+  }
+  document.getElementById('fReacts').innerHTML = html;
+}
+
+function renderComments(c){
+  var cmts = c.comentarios || [];
+  var html = '';
+  for(var i=0;i<cmts.length;i++){
+    var m = cmts[i];
+    html += '<div class="cmt"><b>'+esc(m.username||'Usuario')+'</b>: '+esc(m.texto)+'<div style="color:#888;font-size:10px;margin-top:2px">'+new Date(m.fecha).toLocaleString('es-ES')+'</div></div>';
+  }
+  if(!cmts.length) html = '<div style="color:#888;font-size:12px;margin-bottom:8px">Sin comentarios aún.</div>';
+  document.getElementById('fComments').innerHTML = html;
+}
+
+function sendReact(emoji){
+  if(!currentCanal) return;
+  var payload = { action:'react', canalId: currentCanal.id, emoji: emoji };
+  if(TG && TG.sendData){
+    TG.sendData(JSON.stringify(payload));
+    toast('Reacción enviada al bot');
+    setTimeout(closeFicha, 800);
+  } else {
+    toast('Abre desde Telegram para enviar reacciones');
+  }
+}
+
+function sendComment(){
+  if(!currentCanal) return;
+  var input = document.getElementById('fCommentInput');
+  var text = (input.value||'').trim();
+  if(!text) return;
+  var payload = { action:'comment', canalId: currentCanal.id, text: text };
+  if(TG && TG.sendData){
+    TG.sendData(JSON.stringify(payload));
+    input.value = '';
+    toast('Comentario enviado al bot');
+  } else {
+    toast('Abre desde Telegram para comentar');
+  }
+}
+
+document.getElementById('q').addEventListener('input', function(e){
+  filtroQ = (e.target.value||'').toLowerCase().trim();
+  renderGrid();
+});
+document.getElementById('tabDir').onclick=function(){
+  this.classList.add('active');
+  document.getElementById('tabBots').classList.remove('active');
+  document.getElementById('grid').style.display='grid';
+  document.getElementById('adsWrap').style.display='block';
+  document.getElementById('topWrap').style.display='block';
+  document.getElementById('bots').style.display='none';
+};
+document.getElementById('tabBots').onclick=function(){
+  this.classList.add('active');
+  document.getElementById('tabDir').classList.remove('active');
+  document.getElementById('grid').style.display='none';
+  document.getElementById('adsWrap').style.display='none';
+  document.getElementById('topWrap').style.display='none';
+  document.getElementById('bots').style.display='block';
+  renderBots();
+};
+document.getElementById('fichaBack').addEventListener('click', function(e){
+  if(e.target === this) closeFicha();
+});
+renderAds();
+renderChips();
+renderGrid();
 </script>
 </body>
 </html>
