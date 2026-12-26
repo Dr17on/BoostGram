@@ -7,7 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>🍏BoostGram · Directorio</title>
-<script src="https://telegram.org/js/telegram-web-app.js?v=1798243591652"></script>
+<script src="https://telegram.org/js/telegram-web-app.js?v=1798243849844"></script>
 <style>
 :root{--bg:#0b0b0b;--card:#151515;--card2:#1c1c1c;--text:#fff;--muted:#9a9a9a;--accent:#00C853;--accent2:#00a344;--border:#242424}
 *{box-sizing:border-box}
@@ -84,6 +84,10 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;bac
 .cmt-form input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;color:#fff;outline:none}
 .close-x{position:absolute;top:10px;right:12px;background:rgba(0,0,0,.6);border:1px solid var(--border);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;z-index:5}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#000;font-weight:700;padding:10px 16px;border-radius:999px;font-size:13px;display:none;z-index:99}
+.chips{position:fixed;top:0;left:0;bottom:0;width:230px;z-index:50;flex-direction:column;overflow-y:auto;background:#101010;padding:20px 12px;transform:translateX(-100%);transition:.3s}
+.chips.open{transform:none}.chips .chip{flex:none}
+.menubtn{margin:0 16px 12px;background:var(--card);color:#fff;border:1px solid var(--accent);border-radius:12px;padding:10px 14px}
+.slide.active{animation:entra .7s ease}@keyframes entra{from{opacity:0;transform:translateX(60%)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -104,10 +108,11 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;bac
     <div class="tab" id="tabBots">👤 Bots</div>
   </div>
   <div class="searchrow">
-    <input id="q" placeholder="🔍 Buscar canales...">
-    <a class="addbtn" href="https://t.me/Boost_GrmBot?startchannel=fase">➕ Añadir canal</a>
+    <input id="q" placeholder="🔍 Nombre, enlace, categoría o mín. de subs">
+    <a class="addbtn" href="https://t.me/Boost_GrmBot?start=add">➕ Añadir canal</a>
   </div>
-  <div class="chips" id="chips"></div>
+  <button class="menubtn" onclick="document.getElementById('chips').classList.toggle('open')">☰ Categorías</button>
+  <div class="chips" id="chips" onclick="this.classList.remove('open')"></div>
   <div id="adsWrap"></div>
   <div id="topWrap"></div>
   <div id="grid" class="grid"></div>
@@ -183,8 +188,9 @@ function canalesFiltrados(){
   return (DATA.canales||[]).filter(function(c){
     if(filtroCat!=='todos' && c.tema!==filtroCat) return false;
     if(filtroQ){
-      var txt = ((c.titulo||'')+' '+(c.descripcion||'')+' '+(c.tema||'')).toLowerCase();
-      if(txt.indexOf(filtroQ)===-1) return false;
+      var txt = ((c.titulo||'')+' '+(c.descripcion||'')+' '+(c.tema||'')+' '+(c.link||'')+' '+(c.categoria||'')).toLowerCase();
+      var num = Number(filtroQ);
+      if(num>0 ? (c.subs||0)<num : txt.indexOf(filtroQ)===-1) return false;
     }
     return true;
   });
@@ -262,7 +268,7 @@ function renderBots(){
   var html = '';
   for(var i=0;i<clones.length;i++){
     var c = clones[i];
-    html += '<div class="card" style="margin-bottom:10px"><div class="info"><div class="title">@'+esc(c.username||'')+'</div><div class="desc">'+esc(c.titulo||'Clon')+'</div></div><a class="open" href="https://t.me/'+esc(c.username||'')+'" target="_blank">Abrir</a></div>';
+    html += '<div class="card" style="margin-bottom:10px"><div class="info"><div class="title">@'+esc(c.titulo||c.username)+'</div><div class="desc">@'+esc(c.username||'')+'</div></div><a class="open" href="https://t.me/'+esc(c.username||'')+'" target="_blank">Abrir</a></div>';
   }
   b.innerHTML = html;
 }
@@ -327,31 +333,17 @@ function renderComments(c){
   document.getElementById('fComments').innerHTML = html;
 }
 
-function sendReact(emoji){
-  if(!currentCanal) return;
-  var payload = { action:'react', canalId: currentCanal.id, emoji: emoji };
-  if(TG && TG.sendData){
-    TG.sendData(JSON.stringify(payload));
-    toast('Reacción enviada al bot');
-    setTimeout(closeFicha, 800);
-  } else {
-    toast('Abre desde Telegram para enviar reacciones');
-  }
+function abrirBot(p){
+  var url = 'https://t.me/' + DATA.bot.username + '?start=' + p;
+  if(TG && TG.initData && TG.openTelegramLink){ TG.openTelegramLink(url); TG.close(); }
+  else window.open(url, '_blank');
 }
-
+function sendReact(emoji){
+  var i = ['👍','❤️','🔥','🚀','💎'].indexOf(emoji);
+  if(currentCanal) abrirBot('r_' + currentCanal.id + '_' + (i<0?0:i));
+}
 function sendComment(){
-  if(!currentCanal) return;
-  var input = document.getElementById('fCommentInput');
-  var text = (input.value||'').trim();
-  if(!text) return;
-  var payload = { action:'comment', canalId: currentCanal.id, text: text };
-  if(TG && TG.sendData){
-    TG.sendData(JSON.stringify(payload));
-    input.value = '';
-    toast('Comentario enviado al bot');
-  } else {
-    toast('Abre desde Telegram para comentar');
-  }
+  if(currentCanal) abrirBot('c_' + currentCanal.id);
 }
 
 document.getElementById('q').addEventListener('input', function(e){
@@ -382,5 +374,6 @@ renderAds();
 renderChips();
 renderGrid();
 </script>
+<p style="text-align:center;color:#777;font-size:11px;padding:16px">Directorio compartido por el bot principal y sus clones.</p>
 </body>
 </html>
