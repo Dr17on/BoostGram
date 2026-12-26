@@ -1,6 +1,21 @@
 {
   "canales": [
     {
+      "id": -1004320891007,
+      "titulo": "🍿𝐏𝐑𝐈𝐌𝐄 𝐌𝐎𝐕𝐈𝐄𝐒!🪽",
+      "descripcion": "Canales de Sidofo Público",
+      "link": "https://t.me/+Z56YoFkrL-w2NDFh",
+      "subs": 414,
+      "categoria": "publico",
+      "tema": "peliculas",
+      "creado": 1798244950882,
+      "veces_publicado": 0,
+      "foto_url": null,
+      "destacado": false,
+      "reacciones": {},
+      "comentarios": []
+    },
+    {
       "id": -1004302192138,
       "titulo": "🐦‍🔥人𝐧𝐢𝐕𝐢Σ𝐰 +💯",
       "descripcion": "Fuste BOOSTGRAM⭕️🚀😔\n#_%€%€%€££",
@@ -54,5 +69,5 @@
       "comentarios": []
     }
   ],
-  "actualizado": "2026-12-26T00:28:09.352Z"
+  "actualizado": "2026-12-26T00:32:42.430Z"
 }
