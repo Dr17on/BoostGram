@@ -12,7 +12,9 @@
       "veces_publicado": 0,
       "foto_url": "fotos/-1005843882346.jpg",
       "destacado": false,
-      "reacciones": {},
+      "reacciones": {
+        "🚀": 1
+      },
       "comentarios": []
     },
     {
@@ -31,5 +33,5 @@
       "comentarios": []
     }
   ],
-  "actualizado": "2026-12-26T00:12:12.204Z"
+  "actualizado": "2026-12-26T00:13:01.674Z"
 }
