@@ -1,6 +1,13 @@
 {
   "ads": [
     {
+      "id": 11,
+      "titulo": "Canal +🔞",
+      "texto": "Lo Que No Ves En Otros Lados. Solo Mayores De Edad.",
+      "foto": "https://i.ibb.co/Rkzbt8gh/1798322073697.jpg",
+      "url": "https://uc-share.com/s/750328ff51fa4?la=es-mx"
+    },
+    {
       "id": 10,
       "titulo": "🎁Bono 1WIN",
       "texto": "Regístrate Hoy y Reclama Tu Bono De 💵Bienvenida. Retiros Rápidos.",
@@ -13,14 +20,7 @@
       "texto": "Añádelo A ☘️BoostGram: Sin Mínimo, Con Créditos Por Invitar y Opción A Destacar⚡️",
       "foto": "https://i.ibb.co/qYYqkCV6/1798321889023.jpg",
       "url": "https://t.me/Boost_GrmBot?start=ref_6757087193"
-    },
-    {
-      "id": 3,
-      "titulo": "Canal +🔞",
-      "texto": "Lo Que No Ves En Otros Lados. Solo Mayores De Edad.",
-      "foto": "https://i.ibb.co/Rkzbt8gh/1798322073697.jpg",
-      "url": "https://1024terabox.com/s/1VkqcNjQiGObtAvU489IShg"
     }
   ],
-  "actualizado": "2026-12-30T18:27:25.802Z"
+  "actualizado": "2026-12-30T18:28:06.965Z"
 }
