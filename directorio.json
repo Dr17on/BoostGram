@@ -5,7 +5,7 @@
       "titulo": "💎𝔸ℙ𝕃𝕀ℂ𝔸ℂ𝕀𝕆ℕ𝔼𝕊 𝕄𝕆𝔻📱",
       "descripcion": "𝐂𝐚𝐧𝐚𝐥𝐞𝐬 𝐐𝐮𝐞 𝐂𝐫𝐞𝐜𝐞𝐧 𝐉𝐮𝐧𝐭𝐨𝐬",
       "link": "https://t.me/aplicaciones_mod",
-      "subs": 36280,
+      "subs": 36282,
       "categoria": "publico",
       "tema": "aplicaciones",
       "creado": 1798270983289,
@@ -50,7 +50,7 @@
       "titulo": "🍿𝐏𝐑𝐈𝐌𝐄 𝐌𝐎𝐕𝐈𝐄𝐒!🪽",
       "descripcion": "𝐂𝐚𝐧𝐚𝐥𝐞𝐬 𝐐𝐮𝐞 𝐂𝐫𝐞𝐜𝐞𝐧 𝐉𝐮𝐧𝐭𝐨𝐬",
       "link": "https://t.me/+Z56YoFkrL-w2NDFh",
-      "subs": 475,
+      "subs": 474,
       "categoria": "publico",
       "tema": "peliculas",
       "creado": 1798244950882,
@@ -136,21 +136,6 @@
       "comentarios": []
     },
     {
-      "id": -1004338846226,
-      "titulo": "💻𝐅𝐮𝐭𝐮𝐫𝐨 𝐃𝐢𝐠𝐢𝐭𝐚𝐥",
-      "descripcion": "𝐂𝐚𝐧𝐚𝐥𝐞𝐬 𝐐𝐮𝐞 𝐂𝐫𝐞𝐜𝐞𝐧 𝐉𝐮𝐧𝐭𝐨𝐬",
-      "link": "https://t.me/FuturoDigitalAI",
-      "subs": 200,
-      "categoria": "publico",
-      "tema": "tecnologia",
-      "creado": 1798311572841,
-      "veces_publicado": 34,
-      "foto_url": "fotos/-1004338846226.jpg",
-      "destacado": false,
-      "reacciones": {},
-      "comentarios": []
-    },
-    {
       "id": -1004481560264,
       "titulo": "◇𝙲𝚘𝚖𝚒𝚌𝚜 +",
       "descripcion": "𝐂𝐚𝐧𝐚𝐥𝐞𝐬 𝐐𝐮𝐞 𝐂𝐫𝐞𝐜𝐞𝐧 𝐉𝐮𝐧𝐭𝐨𝐬",
@@ -161,6 +146,21 @@
       "creado": 1798299250304,
       "veces_publicado": 34,
       "foto_url": "fotos/-1004481560264.jpg",
+      "destacado": false,
+      "reacciones": {},
+      "comentarios": []
+    },
+    {
+      "id": -1004338846226,
+      "titulo": "💻𝐅𝐮𝐭𝐮𝐫𝐨 𝐃𝐢𝐠𝐢𝐭𝐚𝐥",
+      "descripcion": "𝐂𝐚𝐧𝐚𝐥𝐞𝐬 𝐐𝐮𝐞 𝐂𝐫𝐞𝐜𝐞𝐧 𝐉𝐮𝐧𝐭𝐨𝐬",
+      "link": "https://t.me/FuturoDigitalAI",
+      "subs": 200,
+      "categoria": "publico",
+      "tema": "tecnologia",
+      "creado": 1798311572841,
+      "veces_publicado": 34,
+      "foto_url": "fotos/-1004338846226.jpg",
       "destacado": false,
       "reacciones": {},
       "comentarios": []
@@ -249,5 +249,5 @@
       "comentarios": []
     }
   ],
-  "actualizado": "2027-01-01T12:30:15.195Z"
+  "actualizado": "2027-01-01T12:40:14.980Z"
 }
